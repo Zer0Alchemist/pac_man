@@ -1,66 +1,139 @@
-from screens import State , Screen
-from game_screen import GameScreen
-from Menu import MainMenu
-from maze_loader import MazeError
+import sys
+import os
+import time
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
-from maze_loader import MazeLoader
 
-class App:
-    WIDTH = 1400
-    HEIGHT = 900
+from Menu.States import Screen_State
+from Menu.Menu import MainMenu
 
-    def __init__(self , config) -> None:
+from parsing.parsing import Parsing , config_Error
+from instructions_folder.instructions import Instructions
+from rendering.game import Game
+
+class State :
+
+    state = Screen_State.MENU
+    # "MENu"
+    # "Playing"
+    # "HIGHSCORES"
+    # "EXIT"
+
+
+class App :
+
+    def __init__(self , config):
+
+        self.size = (1920 , 1080)
+        self.config = None       
         pygame.init()
-        self.size = (self.WIDTH, self.HEIGHT)
-        self.surface = pygame.display.set_mode(self.size)
-        pygame.display.set_caption("Pac-Man Sboo3a")
         self.clock = pygame.time.Clock()
-        self.config = config
-        self.maze_loader = MazeLoader()
-        self.screens: dict[State, Screen] = {
-            State.MENU: MainMenu(self.size),
-            # HIGHSCORES and INSTRUCTIONS screens get added here
-        }
-        self.state = State.MENU
+                        
+        self.screen = pygame.display.set_mode((self.size))
+        pygame.display.set_caption("pac_man_sboo3a")
+
+        self.state : State = State()
+        
+        self.pac_man_menu = MainMenu(self.size)
+        self.game_play = Game(self.size , self.screen , config)
+        self.pac_man_instructions = Instructions(self.size)
 
     
-    def change_state(self, new_state: State) -> None:
-        if new_state == State.PLAYING:
-            try:
-                self.game = GameScreen(self.size, self.config, self.maze_loader)
-            except MazeError as error:
-                print(f"Cannot start the game: {error}")
-                return                          # stays on the menu
-            self.screens[State.PLAYING] = self.game
-        elif new_state in (State.GAME_OVER, State.VICTORY):
-            new_state = State.MENU
 
-        if new_state not in self.screens and new_state != State.EXIT:
-            print(f"Screen for {new_state.name} not implemented yet")
-            return
 
-        self.state = new_state                  # easy to forget
 
-    def run(self) -> None:
-        while self.state != State.EXIT:
-            dt = self.clock.tick(60) / 1000.0
-            screen = self.screens[self.state]
+
+
+
+
+
+    def game_loop(self):
+
+        running = True
+
+        while running :
+
+            # self.screen.fill("black")
+            
+            if self.state.state == Screen_State.MENU :
+                self.pac_man_menu.draw(self.screen)
+
+            if self.state.state == Screen_State.PLAYING :
+                # self.screen.fill("black")
+                self.screen.fill((28, 28, 36))
+                self.game_play.game_state.update_timer()
+                self.game_play.draw()
+
+            if self.state.state == Screen_State.EXIT :
+                running = False
+
+            if self.state.state == Screen_State.INSTRUCTIONS :
+                self.screen.fill("black")
+                self.pac_man_instructions.draw(self.screen)
+        
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    self.state = State.EXIT
-                    break
-                next_state = screen.handle_event(event)
-                if next_state is not None:
-                    self.change_state(next_state)
-                    break
+                    running = False
+                
+                if self.state.state == Screen_State.MENU :
+                    new_state = self.pac_man_menu.handle_event(event)
+                    if new_state is not None :
+                        self.state.state = new_state
 
-            if self.state == State.EXIT:
-                break
+                    if new_state == Screen_State.HIGHSCORES :
+                        self.state.state = Screen_State.MENU
+                        print(f"{new_state} screen not implemented yet")
 
-            screen = self.screens[self.state]   # may have changed above
-            screen.update(dt)
-            screen.draw(self.surface)
-            pygame.display.flip()
+                if self.state.state == Screen_State.PLAYING :
+                    self.game_play.handle_event(event)
+                    
+                if event.type == pygame.KEYDOWN and  event.key == pygame.K_ESCAPE :
+                    self.state.state = Screen_State.MENU
+                    
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_q :
+                    running = False
+
+                
+                
+            
+            pygame.display.update()
+
+            self.clock.tick(60)
+            
+
+
 
         pygame.quit()
+
+
+
+
+
+def main():
+
+    # I should parse the config here and pass it to the app object
+    
+    parsing = Parsing("config_folder/config.json")
+    
+    a = None
+    try :
+        
+        a = parsing.parse_config()
+    
+    except config_Error as e :
+        print(e)
+    
+    if a :
+        print(a)
+    
+    
+    pac_man_app = App(config=a)
+    
+
+
+    pac_man_app.game_loop()
+
+if __name__ == "__main__" :
+    main()

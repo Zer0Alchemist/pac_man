@@ -1,13 +1,14 @@
-install:
-
-run:
-	@python3 main.py config.json
-
-debug:
 
 
-clean:
-	@rm -rf __pycache__/
 
-lint:
 
+
+
+clean :
+	rm -rf Menu/__pycache__
+	rm -rf rendering/__pycache__
+	rm -rf parsing/__pycache__
+	rm -rf instructions_folder/__pycache__
+	rm -rf level/__pycache__
+	rm -rf entities/__pycache__
+	
