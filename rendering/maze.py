@@ -1,7 +1,4 @@
 import pygame
-import mazegenerator
-import random
-# from .hud import HUD
 
 class Maze :
 
@@ -29,9 +26,6 @@ class Maze :
         self.grid = grid
 
         self.maze_x , self.maze_y = self.calculate_maze_position()
-        # self.num_pacgum = 300
-        # self.center_x = 0
-        # self.center_y = 0
         self.pacgums = pacgums
         self.super_pacgums = super_pacgums
         
@@ -55,7 +49,7 @@ class Maze :
 
 
 
-    def draw_vertical_line(self ,x , y , height , color):
+    def draw_vertical_line(self , x , y , height , color):
         for i in range(self.thickness):
             for j in range(height + self.thickness):
                 self.screen.set_at((x + i , y + j ) , color)
@@ -113,7 +107,7 @@ class Maze :
         for  row_index, row in enumerate (self.grid):
             for col_index ,  value in enumerate(row) :
                 x = self.maze_x + col_index * self.cell_size
-                y = self.maze_y + row_index * self.cell_size 
+                y = self.maze_y + row_index * self.cell_size
                 self.draw_cell(value , x , y , self.WALL_OUTER)
 
 
@@ -138,18 +132,7 @@ class Maze :
 
 
     def draw_pacgums(self ):
-        # for row_idx ,  row in enumerate(self.grid) :
-        #     for col_idx , val in enumerate(row) :
-        #         if (col_idx == len(self.grid[0]) // 2 and row_idx == len(self.grid) // 2):
-        #             continue
-        #         x = self.maze_x + col_idx * self.cell_size
-        #         y = self.maze_y + row_idx * self.cell_size
                 
-                
-
-        #         if val != 15 :
-        #             self.draw_centered_square(x , y)
-        
         for size in self.pacgums :
             
             y , x = size
@@ -193,42 +176,6 @@ class Maze :
             
             return (start_y + (height_42 // 2) , start_x + (width_42 // 2))            
                
-    # def generate_pacgums(self):
-            
-    #         width_maze = len(self.grid[0])
-    #         height_maze = len(self.grid)
-            
-    #         inacceptable_pos = [self.get_pos_player() ,
-    #                             (0 , 0) ,
-    #                             (0 , width_maze - 1),
-    #                             (height_maze - 1 , 0 ) ,
-    #                             (height_maze - 1, width_maze - 1)
-    #                             ]
-            
-    #         eligible_cells = []
-            
-    #         for row_idx , row in enumerate(self.grid):
-                
-    #             for col_idx , col in enumerate(row) :
-                    
-    #                 if col != 15 and not ((row_idx , col_idx) in inacceptable_pos ) :
-                        
-    #                     eligible_cells.append((row_idx , col_idx))
-            
-    #         rng = random.Random(42)
-    #         self.pacgums = rng.sample(eligible_cells , self.num_pacgum)
-            
-    # def generate_super_pacgums(self):
-        
-    #     width = len(self.grid[0])
-    #     height = len(self.grid)
-        
-    #     return [(0 , 0) , 
-    #                        (0 , width - 1),
-    #                        (height - 1 , 0) ,
-    #                        (height - 1  , width - 1)
-    #                        ]
-    
     def draw_super_pacgums(self):
         
         
@@ -248,21 +195,5 @@ class Maze :
         self.highlight_42_cells()
         self.highlight_42_walls()
 
-        self.draw_pacgums()
-        self.draw_super_pacgums()
-        
-        # start_y , start_x = self.start_42()
-        # width_42 = self.width_42()
-        # height_42 = self.height_42()
-        
-        # center_x = self.maze_x + start_x * self.cell_size + (width_42 // 2) * self.cell_size + ( self.cell_size - 30 ) // 2
-        # center_y = self.maze_y + start_y * self.cell_size + (height_42 // 2) * self.cell_size + (self.cell_size - 30) // 2
-        
-    
-        # image = pygame.image.load("assets/pacman.png")
-
-        # self.screen.blit(image , (center_x, center_y))
-
-
-        
-
+        # self.draw_pacgums()
+        # self.draw_super_pacgums()

@@ -15,7 +15,11 @@ class Level :
                                level_config["height"], 
                                seed = self.seed
                                ).generate_maze()
-
+        # self.grid[0][0] += 4
+        # self.grid[1][0]+=1
+        # print(self.grid[0][0] & 1)
+        # print(self.grid[1][0] & 1)
+        
         self.num_pacgums = config["pacgum"]
         # print(self.num_pacgums)
         self.validate_pacgums()

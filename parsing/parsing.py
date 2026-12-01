@@ -69,13 +69,13 @@ class Parsing:
                 # aboute regex expressions : \" to avoid interpreting of quotation , | is or 
                 # for the capturing groups I targeted them with \\i in a match object we target them with .group(i)
                 
-                
                 lines = re.sub(
                     "(\"[a-zA-Z0-9_]+\"\s*:)(\s*)(,|})",
                     "\\1null\\3",
                     lines
                     )
-
+                
+                
                 config: dict = json.loads(lines)
                 if not isinstance(config , dict):
                     raise config_Error(f"This is the structure that you should follow :\n {''.join(default_structure)}")

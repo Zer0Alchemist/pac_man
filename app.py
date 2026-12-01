@@ -15,11 +15,6 @@ from rendering.game import Game
 class State :
 
     state = Screen_State.MENU
-    # "MENu"
-    # "Playing"
-    # "HIGHSCORES"
-    # "EXIT"
-
 
 class App :
 
@@ -51,7 +46,7 @@ class App :
     def game_loop(self):
 
         running = True
-
+        dt = 0
         while running :
 
             # self.screen.fill("black")
@@ -63,7 +58,18 @@ class App :
                 # self.screen.fill("black")
                 self.screen.fill((28, 28, 36))
                 self.game_play.game_state.update_timer()
+                
+                dt = self.clock.tick(60)
+                # dt is the delay time since the previous game loop frame in milis
+                
+                player = self.game_play.current_level.player
+                
+                player.update(dt , self.game_play.current_level.grid)
+                
                 self.game_play.draw()
+                
+                
+                
 
             if self.state.state == Screen_State.EXIT :
                 running = False
@@ -100,7 +106,7 @@ class App :
             
             pygame.display.update()
 
-            self.clock.tick(60)
+            # print(dt)
             
 
 
@@ -125,9 +131,9 @@ def main():
     except config_Error as e :
         print(e)
     
+    
     if a :
         print(a)
-    
     
     pac_man_app = App(config=a)
     

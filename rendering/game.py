@@ -69,9 +69,8 @@ class Game :
         
         self.maze.draw_maze()
         self.current_level.player.draw_player(self.maze , self.screen)
-        # self.current_level.ghost.draw(self.maze , self.screen)
-        for ghost in self.current_level.ghosts :
-            ghost.draw(self.maze , self.screen)
+        # for ghost in self.current_level.ghosts :
+        #     ghost.draw(self.maze , self.screen)
         
         self.hud.draw(
             self.screen ,
@@ -83,28 +82,27 @@ class Game :
     
     
     def handle_event(self , event):
+                
+        directions = {
+            pygame.K_UP : "up",
+            pygame.K_DOWN : "down",
+            pygame.K_RIGHT : "right",
+            pygame.K_LEFT : "left"
+        }
         
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_UP :
-            pos_y , pos_x = self.current_level.player.current_pos
+        
+        if event.type == pygame.KEYDOWN :
+            direction = directions.get(event.key)
             
-            self.current_level.player.image = self.current_level.player.up_pacman[0]            
-            self.current_level.player.current_pos = (pos_y - 1 , pos_x )
+            if direction is not None :
+                self.current_level.player.next_direction = direction
+        
+        else :
+            return   
+        
+        # elif event.type == pygame.KEYUP :
+        #     direction = directions.get(event.key)
             
+        #     if direction == self.current_level.player.direction:
+        #         self.current_level.player.direction = None
         
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_DOWN :
-                    pos_y , pos_x = self.current_level.player.current_pos
-                    
-                    self.current_level.player.image = self.current_level.player.down_pacman[0]
-                    self.current_level.player.current_pos = (pos_y + 1 , pos_x )
-        
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_RIGHT :
-                    pos_y , pos_x = self.current_level.player.current_pos
-                    
-                    self.current_level.player.image = self.current_level.player.right_pacman[0]
-                    self.current_level.player.current_pos = (pos_y  , pos_x + 1 )
-        
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_LEFT :
-                    pos_y , pos_x = self.current_level.player.current_pos
-                    
-                    self.current_level.player.image = self.current_level.player.left_pacman[0]
-                    self.current_level.player.current_pos = (pos_y  , pos_x - 1)
