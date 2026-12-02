@@ -14,7 +14,7 @@ class App:
         self.size = (self.WIDTH, self.HEIGHT)
         self.surface = pygame.display.set_mode(self.size)
         pygame.display.set_caption("Pac-Man Sboo3a")
-        self.clock = pygame.time.Clock()
+        self.clock = pygame.time.Clock() # create an object to help track time
         self.config = config
         self.maze_loader = MazeLoader()
         self.screens: dict[State, Screen] = {

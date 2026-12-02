@@ -6,6 +6,8 @@ import pygame
 from Menu import MainMenu
 from app import App
 from parsing.parsing import parse_config
+
+
 def init_screen() -> tuple[pygame.Surface, pygame.Surface]:
     pygame.init()
 

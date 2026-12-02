@@ -53,46 +53,54 @@ player = pygame.Rect(120 , 120 , 50 , 50)
 
 
 while running :
+
+    py_window.fill((255,255,255))
+
     for event in pygame.event.get() : # listen on evenets coming from the mouse or the keyboard or from a button in a window
         if event.type == pygame.QUIT :
             running = False
 
-        # if event.type == pygame.KEYDOWN :
-        #     if event.key == pygame.K_SPACE :
-        #         print("space pressed")
-        # if event.type == pygame.KEYUP :
-        #     if event.key == pygame.K_SPACE:
-        #         print("space released")
+    #     # if event.type == pygame.KEYDOWN :
+    #     #     if event.key == pygame.K_SPACE :
+    #     #         print("space pressed")
+    #     # if event.type == pygame.KEYUP :
+    #     #     if event.key == pygame.K_SPACE:
+    #     #         print("space released")
 
-        # if event.type == pygame.KEYDOWN :
-        #     if event.key == pygame.K_UP :
-        #         player.y -= 5
-        #     if event.key == pygame.K_DOWN :
-        #         player.y += 5
-        #     if event.key == pygame.K_RIGHT :
-        #         player.x += 5
-        #     if event.key == pygame.K_LEFT :
-        #         player.x -= 5
+    #     # if event.type == pygame.KEYDOWN :
+    #     #     if event.key == pygame.K_UP :
+    #     #         player.y -= 5
+    #     #     if event.key == pygame.K_DOWN :
+    #     #         player.y += 5
+    #     #     if event.key == pygame.K_RIGHT :
+    #     #         player.x += 5
+    #     #     if event.key == pygame.K_LEFT :
+    #     #         player.x -= 5
     
-    draw(py_window)
+    # draw(py_window)
+    # pygame.display.update()
+    pygame.display.flip()
+    
 
-    keys = pygame.key.get_pressed()
+    # keys = pygame.key.get_pressed()
 
-    if keys[pygame.K_UP] :
-        player.y -= 5
+    # if keys[pygame.K_UP] :
+    #     player.y -= 5
 
-    if keys[pygame.K_DOWN] :
-        player.y += 5
+    # if keys[pygame.K_DOWN] :
+    #     player.y += 5
 
-    if keys[pygame.K_RIGHT]:
-        player.x += 5
+    # if keys[pygame.K_RIGHT]:
+    #     player.x += 5
 
-    if keys[pygame.K_LEFT]:
-        player.x -= 5
+    # if keys[pygame.K_LEFT]:
+    #     player.x -= 5
 
-    pygame.display.update()
+    # pygame.display.update()
 
-    pygame_clock.tick(60) # 60 frames per second
+    # pygame_clock.tick(60) # 60 frames per second
 
 pygame.quit()
+
+
 
