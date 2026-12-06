@@ -1,6 +1,7 @@
 {
     "highscore_filename": "highscores.json",
     "lives":    3,
+    "add " : 12 ,
     "pacgum": 120,
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
@@ -8,7 +9,8 @@
     "seed": 42,
     "level_max_time": 90,
     "level": [
-        { "width": 15, "height": 15 },
+        { "width": 15, "height": 15 ,
+    "every" : "thing"},
         { "width": 15, "height": 15 },
         { "width": 16, "height": 16 },
         { "width": 17, "height": 17 },

@@ -96,9 +96,9 @@ class Parsing:
                     else :
                         config["highscore_filename"] = default_config["highscore_filename"]
                         list_logs.append(f"type of highscore filename value <{highscore_filename}> is not a string switching to the default")
-                elif (not highscore_filename.strip().endswith(".json")) :
-                    config["highscore_filename"] = default_config["highscore_filename"]
-                    list_logs.append(f"{highscore_filename} is not accepted should end with <.json> switching to the default")
+                # elif (not highscore_filename.strip().endswith(".json")) :
+                #     config["highscore_filename"] = default_config["highscore_filename"]
+                #     list_logs.append(f"{highscore_filename} is not accepted should end with <.json> switching to the default")
                 
                 elif (highscore_filename.lower().strip() == "config.json"):
                     config["highscore_filename"] = default_config["highscore_filename"]
@@ -268,6 +268,23 @@ class Parsing:
                 if list_errors :
                     raise config_Error("\n".join(list_errors))
 
+                # ignore the invalid keys 
+                valid_keys = ["highscore_filename" , "lives" , "pacgum" ,
+                                "points_per_pacgum" , "points_per_super_pacgum",
+                                "points_per_ghost", "seed" , 
+                                "level_max_time" , "level",
+                                ]
+                valid_level_keys = ["width" , "height"]
+                
+                for key in list(config.keys()):
+                    if not key in valid_keys :
+                        del config[key]
+                    if key == "level" :
+                        for item_idx , item in enumerate( config["level"] ) :
+                            for key in list(item.keys()) :
+                                if not key in valid_level_keys :
+                                    del config["level"][item_idx][key]
+                        
                 if list_logs :
                     print("\n".join(list_logs))
                 
