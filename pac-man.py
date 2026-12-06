@@ -121,8 +121,8 @@ def main():
 
     # I should parse the config here and pass it to the app object
     
-    # parsing = Parsing("config_folder/config.json")
-    parsing = Parsing("tt.txt")
+    parsing = Parsing("config_folder/config.json")
+    # parsing = Parsing("tt.txt")
     
     a = None
     try :
@@ -136,7 +136,7 @@ def main():
     if a :
         print(a)
     
-    exit(0)
+    # exit(0)
     pac_man_app = App(config=a)
     
 

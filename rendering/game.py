@@ -30,6 +30,12 @@ class Game :
                                     self.config["level_max_time"]
                                     )
         
+        # chead mode attr
+        self.cheat_mode = False
+        self.invisible = False
+        
+        # this ^ will be checked in lose life method for dicreasing lifes
+        
         self.build_level(1)
         
         
@@ -96,6 +102,16 @@ class Game :
             
             if direction is not None :
                 self.current_level.player.next_direction = direction
+            
+            elif event.key == pygame.K_c :
+                self.cheat_mode = True
+            elif event.key == pygame.K_i and  self.cheat_mode == True :
+                self.invisible = not self.invisible
+            elif event.key == pygame.K_n and self.cheat_mode == True :
+                self.advance_level()
+            
+            
+            
         
         else :
             return   
