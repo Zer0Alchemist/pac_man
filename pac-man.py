@@ -7,10 +7,12 @@ import pygame
 
 from Menu.States import Screen_State
 from Menu.Menu import MainMenu
+from Menu.Pause_Menu import PauseMenu
 
 from parsing.parsing import Parsing , config_Error
 from instructions_folder.instructions import Instructions
 from rendering.game import Game
+
 
 class State :
 
@@ -32,6 +34,7 @@ class App :
         
         self.pac_man_menu = MainMenu(self.size)
         self.game_play = Game(self.size , self.screen , config)
+        self.pause_menu = PauseMenu(self.screen , self.size)
         self.pac_man_instructions = Instructions(self.size)
 
     
@@ -44,30 +47,29 @@ class App :
 
 
     def game_loop(self):
-
+        
+        
         running = True
         dt = 0
-        while running :
+        while running :            
 
-            # self.screen.fill("black")
-            
             if self.state.state == Screen_State.MENU :
                 self.pac_man_menu.draw(self.screen)
 
             if self.state.state == Screen_State.PLAYING :
-                # self.screen.fill("black")
                 self.screen.fill((28, 28, 36))
                 self.game_play.game_state.update_timer()
                 
                 dt = self.clock.tick(60)
                 # dt is the delay time since the previous game loop frame in milis
                 
-                player = self.game_play.current_level.player
-                
-                player.update(dt , self.game_play.current_level.grid)
+                self.game_play.update(dt)
                 
                 self.game_play.draw()
-                
+            
+            if self.state.state == Screen_State.PAUSE_MENU :
+                self.screen.fill(((28, 28, 36)))
+                self.pause_menu.draw()
                 
                 
 
@@ -78,7 +80,7 @@ class App :
                 self.screen.fill("black")
                 self.pac_man_instructions.draw(self.screen)
         
-
+            
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
@@ -94,16 +96,25 @@ class App :
 
                 if self.state.state == Screen_State.PLAYING :
                     self.game_play.handle_event(event)
+                
+                if self.state.state == Screen_State.PAUSE_MENU :
+                    new_state = self.pause_menu.handle_event(event)
+                    if new_state is not None :
+                        self.state.state = new_state
+                    if new_state == Screen_State.PLAYING :
+                        self.game_play.game_state.resume_timer()
+                
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_p :
+                    self.state.state = Screen_State.PAUSE_MENU
+                    self.game_play.game_state.pause_timer()
                     
-                if event.type == pygame.KEYDOWN and  event.key == pygame.K_ESCAPE :
+                   
+                if event.type == pygame.KEYDOWN and  event.key == pygame.K_ESCAPE and not self.state.state == Screen_State.PAUSE_MENU :
                     self.state.state = Screen_State.MENU
                     
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_q :
-                    running = False
+                    running = False    
 
-                
-                
-            
             pygame.display.update()
 
             # print(dt)

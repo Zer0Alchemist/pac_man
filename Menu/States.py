@@ -6,6 +6,7 @@ class Screen_State :
     PLAYING = "playing"
     HIGHSCORES = "highscores"
     INSTRUCTIONS = "instructions"
+    PAUSE_MENU = "pause"
     EXIT = "exit"
 
 
@@ -26,11 +27,21 @@ class GameState :
         self.max_time = remaining_time
         self.remaining_time = remaining_time
         
+        self.paused_at = None
 
     def start_timer(self):
         self.start_time = time.time()
+        # time.time() it returns the current time since 1970 in sec
 
 
+    def pause_timer(self):
+        self.paused_at = time.time()
+    
+    def resume_timer(self):
+        if self.paused_at is not None :
+            self.start_time += time.time() - self.paused_at 
+        
+        self.paused_at  = None
     
     def update_timer(self) :
         
@@ -38,7 +49,9 @@ class GameState :
             return
         
         diff_time = int(time.time() - self.start_time )
-        
+
         
         self.remaining_time = self.max_time - diff_time
+
+    
     

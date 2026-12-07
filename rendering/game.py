@@ -1,5 +1,4 @@
 from .maze import Maze
-from .maze_loader import MazeLoader
 from .hud import HUD
 from level.level import Level
 from Menu.States import GameState
@@ -114,11 +113,11 @@ class Game :
             
         
         else :
-            return   
+            return
+    
+    # def lose_life 
+    # def win life
+    
+    def update(self , dt):
         
-        # elif event.type == pygame.KEYUP :
-        #     direction = directions.get(event.key)
-            
-        #     if direction == self.current_level.player.direction:
-        #         self.current_level.player.direction = None
-        
+        self.current_level.player.update(dt , self.current_level.grid)
