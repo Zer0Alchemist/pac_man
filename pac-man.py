@@ -11,6 +11,9 @@ from Menu.Pause_Menu import PauseMenu
 
 from parsing.parsing import Parsing , config_Error
 from instructions_folder.instructions import Instructions
+from instructions_folder.win_window import WinWindow
+from instructions_folder.lose_window import LoseWindow
+
 from rendering.game import Game
 
 
@@ -33,9 +36,14 @@ class App :
         self.state : State = State()
         
         self.pac_man_menu = MainMenu(self.size)
+        
+        self.pac_man_instructions = Instructions(self.size)
+        
         self.game_play = Game(self.size , self.screen , config)
         self.pause_menu = PauseMenu(self.screen , self.size)
-        self.pac_man_instructions = Instructions(self.size)
+        self.win_window = WinWindow(self.screen , self.size)
+        self.lose_window = LoseWindow(self.screen , self.size)
+
 
     
 
@@ -63,15 +71,21 @@ class App :
                 dt = self.clock.tick(60)
                 # dt is the delay time since the previous game loop frame in milis
                 
-                self.game_play.update(dt)
-                
+                new_state = self.game_play.update(dt)
+                if new_state is not None :
+                    self.state.state = new_state
+
                 self.game_play.draw()
             
             if self.state.state == Screen_State.PAUSE_MENU :
                 self.screen.fill(((28, 28, 36)))
                 self.pause_menu.draw()
-                
-                
+            
+            if self.state.state == Screen_State.WIN_WINDOW :
+                self.win_window.draw()
+            
+            if self.state.state == Screen_State.LOSE_WINDOW :
+                self.lose_window.draw()
 
             if self.state.state == Screen_State.EXIT :
                 running = False
@@ -93,9 +107,13 @@ class App :
                     if new_state == Screen_State.HIGHSCORES :
                         self.state.state = Screen_State.MENU
                         print(f"{new_state} screen not implemented yet")
+                    if new_state == Screen_State.PLAYING :
+                        self.game_play.game_state.start_timer()
 
                 if self.state.state == Screen_State.PLAYING :
-                    self.game_play.handle_event(event)
+                    new_state = self.game_play.handle_event(event)
+                    if new_state is not None :
+                        self.state.state = new_state
                 
                 if self.state.state == Screen_State.PAUSE_MENU :
                     new_state = self.pause_menu.handle_event(event)

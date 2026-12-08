@@ -7,6 +7,8 @@ class Screen_State :
     HIGHSCORES = "highscores"
     INSTRUCTIONS = "instructions"
     PAUSE_MENU = "pause"
+    WIN_WINDOW = "win"
+    LOSE_WINDOW = "lose"
     EXIT = "exit"
 
 

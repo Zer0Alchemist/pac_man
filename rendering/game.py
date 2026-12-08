@@ -1,7 +1,7 @@
 from .maze import Maze
 from .hud import HUD
 from level.level import Level
-from Menu.States import GameState
+from Menu.States import GameState , Screen_State
 import pygame
 
 class Game :
@@ -57,17 +57,17 @@ class Game :
         )
 
         self.game_state.level = level_index
-        self.game_state.start_timer()
     
     
     def advance_level(self):
         
         if self.current_level.current_level >= len(self.config["level"]):
-            print("Win")
-            return
+            return Screen_State.WIN_WINDOW
         
         level_index = self.game_state.level + 1
         self.build_level(level_index)
+        
+        return None
         
     
     def draw(self):
@@ -107,17 +107,22 @@ class Game :
             elif event.key == pygame.K_i and  self.cheat_mode == True :
                 self.invisible = not self.invisible
             elif event.key == pygame.K_n and self.cheat_mode == True :
-                self.advance_level()
+                return self.advance_level()
             
-            
-            
-        
-        else :
-            return
-    
+            return None
+
     # def lose_life 
     # def win life
     
     def update(self , dt):
+        # check if there is lives or not
+        if self.game_state.lives <= 0 :
+            return Screen_State.LOSE_WINDOW
         
+        # check if there is time or not
+        if self.game_state.remaining_time <= 0 :
+            return Screen_State.LOSE_WINDOW
+         
         self.current_level.player.update(dt , self.current_level.grid)
+        
+        return None
