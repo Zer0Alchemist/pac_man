@@ -82,10 +82,10 @@ class App :
                 self.pause_menu.draw()
             
             if self.state.state == Screen_State.WIN_WINDOW :
-                self.win_window.draw()
+                self.win_window.draw(self.game_play.game_state.score)
             
             if self.state.state == Screen_State.LOSE_WINDOW :
-                self.lose_window.draw()
+                self.lose_window.draw(self.game_play.game_state.score)
 
             if self.state.state == Screen_State.EXIT :
                 running = False

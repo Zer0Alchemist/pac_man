@@ -9,10 +9,21 @@ class WinWindow :
         self.screen = screen
         self.size = size
         
+        
+
+        
+        
+    def draw(self , score) :
+        
+        self.screen.fill((28, 28, 36))
+        
+        # width and heigt of the screen
+        width , height = self.size
+        
         # list of messages :
-        self.messages = [
+        messages = [
             ("YOU WIN!" , 100 , "yellow"), 
-            ("Final Score: 2500" , 60 , "white"),
+            (f"Final Score: {score}" , 60 , "white"),
             ("Congratulations!" , 50 , "white" ),
             ("You conquered all the mazes!" , 50 , "white"),
             ("Enter your name to save your score:" , 50 , "white"),
@@ -20,22 +31,11 @@ class WinWindow :
             ("Press ENTER to save" , 60 , "yellow")
         ]
         
-
-        
-        
-    def draw(self) :
-        
-        self.screen.fill((28, 28, 36))
-        
-        # width and heigt of the screen
-        width , height = self.size
-        
-        
         start_y = height * 0.2
         spacing_y = height * 0.07
         
         
-        for idx , label in enumerate(self.messages) :
+        for idx , label in enumerate(messages) :
             
             font = pygame.font.Font(None , label[1])
             text_surface = font.render(label[0] , True , label[2])

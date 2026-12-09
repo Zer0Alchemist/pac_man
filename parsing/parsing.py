@@ -211,9 +211,9 @@ class Parsing:
                     else :
                         config["level_max_time"] = default_config["level_max_time"]
                         list_logs.append(f"type of level_max_time value : {type(level_max_time)} switching to the default")
-                elif not (level_max_time >= 90 and level_max_time <= 120) :
-                    config["level_max_time"] = default_config["level_max_time"]
-                    list_logs.append(f"The level_max_time value should be in this range  | 90 <= level_max_time <= 120 | level_max_time val : {level_max_time} - switching to default")
+                # elif not (level_max_time >= 90 and level_max_time <= 120) :
+                #     config["level_max_time"] = default_config["level_max_time"]
+                #     list_logs.append(f"The level_max_time value should be in this range  | 90 <= level_max_time <= 120 | level_max_time val : {level_max_time} - switching to default")
 
                 # level array parsing
                 level = config.get("level" , MISSING)
