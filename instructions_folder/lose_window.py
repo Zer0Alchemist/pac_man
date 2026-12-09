@@ -1,6 +1,8 @@
 
 import pygame
 
+from Menu.States import Screen_State
+
 class LoseWindow :
     
     
@@ -8,11 +10,32 @@ class LoseWindow :
         
         self.screen = screen
         self.size = size
-        
+
+        # player attributs
+        self.player_name = ""
+        self.max_lenght = 10
         
         
 
+    def handle_event(self , event ) :
+
+        if event.type != pygame.KEYDOWN :
+            return None
+
+        if event.key == pygame.K_RETURN :
+            return Screen_State.MENU
+
+        elif event.key == pygame.K_BACKSPACE :
+            self.player_name = self.player_name[:-1]
         
+        elif len(self.player_name) < 10 :
+
+            char : str = event.unicode 
+
+            if char.isalnum or char == " " :
+                self.player_name += char
+        
+        return None
         
     def draw(self , score) :
         
@@ -39,6 +62,9 @@ class LoseWindow :
             
             font = pygame.font.Font(None , label[1])
             text_surface = font.render(label[0] , True , label[2])
+
+            if idx == 4 :
+                text_surface = font.render(self.player_name , True , label[2])
             
             x = (width - text_surface.get_width()) // 2 
             y = start_y + idx * spacing_y 

@@ -121,8 +121,20 @@ class App :
                         self.state.state = new_state
                     if new_state == Screen_State.PLAYING :
                         self.game_play.game_state.resume_timer()
+
+                if self.state.state == Screen_State.LOSE_WINDOW :
+                    new_state = self.lose_window.handle_event(event)
+
+                    if new_state is not None :
+                        self.state.state = new_state
+
+                if self.state.state == Screen_State.WIN_WINDOW : 
+                    new_state = self.win_window.handle_event(event)
+
+                    if new_state is not None :
+                        self.state.state = new_state
                 
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_p :
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_p and self.state.state not in (Screen_State.LOSE_WINDOW , Screen_State.WIN_WINDOW):
                     self.state.state = Screen_State.PAUSE_MENU
                     self.game_play.game_state.pause_timer()
                     
@@ -130,7 +142,7 @@ class App :
                 if event.type == pygame.KEYDOWN and  event.key == pygame.K_ESCAPE and not self.state.state == Screen_State.PAUSE_MENU :
                     self.state.state = Screen_State.MENU
                     
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_q :
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_q and self.state.state not in (Screen_State.LOSE_WINDOW , Screen_State.WIN_WINDOW):
                     running = False    
 
             pygame.display.update()

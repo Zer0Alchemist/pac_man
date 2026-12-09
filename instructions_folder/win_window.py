@@ -1,5 +1,6 @@
 
 import pygame
+from Menu.States import Screen_State
 
 class WinWindow :
     
@@ -8,9 +9,30 @@ class WinWindow :
         
         self.screen = screen
         self.size = size
-        
-        
 
+        # player attributs
+        self.player_name = ""
+        self.max_lenght = 10
+        
+    def handle_event(self , event ) :
+    
+            if event.type != pygame.KEYDOWN :
+                return None
+    
+            if event.key == pygame.K_RETURN :
+                return Screen_State.MENU
+    
+            elif event.key == pygame.K_BACKSPACE :
+                self.player_name = self.player_name[:-1]
+            
+            elif len(self.player_name) < 10 :
+    
+                char : str = event.unicode 
+    
+                if char.isalnum or char == " " :
+                    self.player_name += char
+            
+            return None
         
         
     def draw(self , score) :
